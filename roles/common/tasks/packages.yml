@@ -1,0 +1,25 @@
+---
+- name: Set system timezone
+  community.general.timezone:
+    name: "{{ common_system_timezone }}"
+
+- name: Install base packages
+  ansible.builtin.apt:
+    name: "{{ common_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Ensure chrony is enabled and running
+  ansible.builtin.service:
+    name: chrony
+    state: started
+    enabled: true
+
+- name: Ensure zabbix-agent is enabled and running
+  ansible.builtin.service:
+    name: zabbix-agent
+    state: started
+    enabled: true
+  # common_zabbix_server порожній на цій фазі (див. defaults/main.yml) — сервіс
+  # стартує з дефолтним конфігом, реальний Server= додається пізніше.

@@ -1,0 +1,9 @@
+---
+# FAKE — RFC5737 TEST-NET-1, для реального середовища замінити.
+ansible_host: 192.0.2.12
+
+common_network_interface: eth0
+common_network_address: 192.0.2.12/24
+common_network_gateway: 192.0.2.1
+common_network_dns_servers:
+  - 192.0.2.53

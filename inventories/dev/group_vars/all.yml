@@ -1,0 +1,23 @@
+---
+# Усі значення нижче — FAKE (реальне середовище ще не розкрито).
+
+env: dev
+
+common_system_timezone: Europe/Kyiv
+
+# common_zabbix_server навмисно не задано тут — див. roles/common/defaults/main.yml.
+
+common_users:
+  - name: alice
+    type: admin
+    ssh_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFAKEFAKEALICEFAKEFAKEFAKEFAKEFAKE alice@example.com"
+    allowed_groups: []
+  - name: bob
+    type: user
+    ssh_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFAKEFAKEBOBFAKEFAKEFAKEFAKEFAKEFA bob@example.com"
+    allowed_groups: []
+  - name: carol
+    type: service_admin
+    ssh_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFAKEFAKECAROLFAKEFAKEFAKEFAKEFAKE carol@example.com"
+    allowed_groups:
+      - dev_db

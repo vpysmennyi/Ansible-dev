@@ -1,0 +1,44 @@
+---
+- name: Create user accounts (passwordless — key-based access only)
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    shell: /bin/bash
+    password: "!"
+    state: present
+  loop: "{{ common_users }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Install SSH authorized key
+  ansible.posix.authorized_key:
+    user: "{{ item.name }}"
+    key: "{{ item.ssh_key }}"
+    state: present
+  loop: "{{ common_users }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Grant passwordless sudo (admin everywhere, service_admin only on allowed_groups)
+  community.general.sudoers:
+    name: "{{ item.name }}"
+    user: "{{ item.name }}"
+    commands: ALL
+    nopassword: true
+    state: present
+  loop: "{{ common_users }}"
+  loop_control:
+    label: "{{ item.name }}"
+  when: >
+    item.type == 'admin' or
+    (item.type == 'service_admin' and (item.allowed_groups | intersect(group_names) | length > 0))
+
+- name: Remove sudo grant for users without current access on this host
+  community.general.sudoers:
+    name: "{{ item.name }}"
+    state: absent
+  loop: "{{ common_users }}"
+  loop_control:
+    label: "{{ item.name }}"
+  when: >
+    not (item.type == 'admin' or
+    (item.type == 'service_admin' and (item.allowed_groups | intersect(group_names) | length > 0)))

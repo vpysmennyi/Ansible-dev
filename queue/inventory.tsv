@@ -1,1 +1,6 @@
 seq	wave	phase	task	status	owner	source
+1	W1	P1	inventories-dev-prod-skeleton	in-progress	claude-code	S2
+2	W1	P1	role-common-netplan	in-progress	claude-code	S2
+3	W1	P1	role-common-packages-chrony-zabbix	in-progress	claude-code	S2
+4	W1	P1	role-common-users-sudo-tiers	in-progress	claude-code	S2
+5	W1	P1	verify-syntax-lint	pending	claude-code	S2

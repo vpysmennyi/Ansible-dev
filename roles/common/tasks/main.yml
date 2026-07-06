@@ -1,0 +1,9 @@
+---
+- name: Network configuration
+  ansible.builtin.import_tasks: network.yml
+
+- name: Base packages and services
+  ansible.builtin.import_tasks: packages.yml
+
+- name: Users and sudo access tiers
+  ansible.builtin.import_tasks: users.yml

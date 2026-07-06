@@ -1,0 +1,14 @@
+---
+common_packages:
+  - chrony
+  - net-tools
+  - zabbix-agent
+
+common_system_timezone: Etc/UTC
+
+# TODO: реальна адреса Zabbix-сервера невідома на цій фазі — лишити порожнім.
+common_zabbix_server: ""
+
+common_network_routes: []
+
+common_users: []

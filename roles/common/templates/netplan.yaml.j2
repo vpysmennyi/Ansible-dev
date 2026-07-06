@@ -1,0 +1,20 @@
+## {{ ansible_managed }}
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    {{ common_network_interface }}:
+      addresses:
+        - {{ common_network_address }}
+      nameservers:
+        addresses:
+{% for dns in common_network_dns_servers %}
+          - {{ dns }}
+{% endfor %}
+      routes:
+        - to: default
+          via: {{ common_network_gateway }}
+{% for route in common_network_routes %}
+        - to: {{ route.to }}
+          via: {{ route.via }}
+{% endfor %}
